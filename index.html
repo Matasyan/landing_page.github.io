@@ -23,10 +23,37 @@
             background-color: #f9fafb;
             border-color: #000000;
         }
+        /* Localization display logic */
+        body:not(.lang-es) .es { display: none !important; }
+        body.lang-es .en { display: none !important; }
+        
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>path { stroke: %23000000; } @media (prefers-color-scheme: dark) { path { stroke: %23ffffff; } }</style><path d='M 15 80 L 35 25 L 50 75 L 65 25 L 85 80 M 24 55 L 44 55' fill='none' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
 <body class="antialiased flex flex-col min-h-screen selection:bg-black selection:text-white">
+
+    <!-- Language Switcher -->
+    <button onclick="toggleLanguage()" class="fixed top-6 right-6 z-50 px-3 py-1.5 border border-black rounded text-xs font-bold hover:bg-black hover:text-white transition-colors bg-white">
+        <span class="en">ESP</span>
+        <span class="es">ENG</span>
+    </button>
 
     <!-- Navigation -->
     <nav class="w-full max-w-6xl mx-auto px-6 py-8 flex justify-between items-center">
@@ -34,9 +61,18 @@
             Artur Matasyan
         </div>
         <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-500">
-            <a href="#expertise" class="hover:text-black transition-colors">Expertise</a>
-            <a href="#projects" class="hover:text-black transition-colors">Projects</a>
-            <a href="#contact" class="hover:text-black transition-colors">Contact</a>
+            <a href="#expertise" class="hover:text-black transition-colors">
+                <span class="en">Expertise</span><span class="es">Experiencia</span>
+            </a>
+            <a href="#services" class="hover:text-black transition-colors">
+                <span class="en">Services</span><span class="es">Servicios</span>
+            </a>
+            <a href="#projects" class="hover:text-black transition-colors">
+                <span class="en">Projects</span><span class="es">Proyectos</span>
+            </a>
+            <a href="#contact" class="hover:text-black transition-colors">
+                <span class="en">Contact</span><span class="es">Contacto</span>
+            </a>
         </div>
     </nav>
 
@@ -45,84 +81,197 @@
         
         <!-- Hero Section -->
         <section class="py-24 md:py-32 flex flex-col items-start justify-center">
-            <p class="text-gray-500 font-medium tracking-widest uppercase text-sm mb-4">Portfolio & Background</p>
+            <p class="text-gray-500 font-medium tracking-widest uppercase text-sm mb-4">
+                <span class="en">Portfolio & Background</span><span class="es">Portafolio y Experiencia</span>
+            </p>
             <h1 class="text-5xl md:text-7xl font-light tracking-tight leading-tight mb-6 max-w-4xl">
-                Project & Product <span class="font-semibold">Manager.</span>
+                <span class="en">Project & Product <span class="font-semibold">Manager.</span></span>
+                <span class="es">Gestor de Proyectos <span class="font-semibold">y Productos.</span></span>
             </h1>
             <p class="text-lg md:text-xl text-gray-600 max-w-2xl mb-12 font-light leading-relaxed">
-                Driving digital transformation, product strategy, and efficient delivery. Bridging the gap between business needs and technical execution.
+                <span class="en">Driving digital transformation, product strategy, and efficient delivery. Bridging the gap between business needs and technical execution.</span>
+                <span class="es">Impulsando la transformación digital, la estrategia de producto y la entrega eficiente. Cerrando la brecha entre las necesidades comerciales y la ejecución técnica.</span>
             </p>
-            <a href="mailto:your.email@example.com" class="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors border border-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
-                Contact Me
+            <a href="mailto:matasyan@gmail.com" class="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors border border-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black">
+                <span class="en">Contact Me</span><span class="es">Contáctame</span>
                 <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </a>
         </section>
 
-        <!-- Divider -->
         <hr class="border-gray-200 my-12">
 
         <!-- Skills & Expertise Section -->
         <section id="expertise" class="py-16">
-            <h2 class="text-3xl font-medium tracking-tight mb-12">Areas of Expertise</h2>
+            <h2 class="text-3xl font-medium tracking-tight mb-12">
+                <span class="en">Areas of Expertise</span><span class="es">Áreas de Especialización</span>
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <!-- Skill 1 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">Project & Program Management</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Consultancy services in project and program management, including planning, coordination, delivery management, and process optimization.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">Project & Program Management</span><span class="es">Gestión de Proyectos y Programas</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">Consultancy services in project and program management, including planning, coordination, delivery management, and process optimization.</span>
+                        <span class="es">Servicios de consultoría en gestión de proyectos y programas, incluyendo planificación, coordinación, gestión de entregas y optimización de procesos.</span>
+                    </p>
                 </div>
 
-                <!-- Skill 2 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">Product Strategy</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Consultancy services in product strategy, product vision, roadmap development, and product lifecycle management.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">Product Strategy</span><span class="es">Estrategia de Producto</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">Consultancy services in product strategy, product vision, roadmap development, and product lifecycle management.</span>
+                        <span class="es">Servicios de consultoría en estrategia, visión, desarrollo de roadmap y gestión del ciclo de vida del producto.</span>
+                    </p>
                 </div>
 
-                <!-- Skill 3 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">Business Analysis</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Business analysis and IT consultancy, including requirements gathering, business process analysis, and digital transformation.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">Business Analysis</span><span class="es">Análisis de Negocio</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">Business analysis and IT consultancy, including requirements gathering, business process analysis, and digital transformation.</span>
+                        <span class="es">Análisis de negocio y consultoría TI, incluyendo levantamiento de requisitos, análisis de procesos y transformación digital.</span>
+                    </p>
                 </div>
 
-                <!-- Skill 4 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">Web & Digital Solutions</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Design, development, implementation, and maintenance of websites, web applications, and digital solutions.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">Web & Digital Solutions</span><span class="es">Soluciones Web y Digitales</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">Design, development, implementation, and maintenance of websites, web applications, and digital solutions.</span>
+                        <span class="es">Diseño, desarrollo, implementación y mantenimiento de sitios web, aplicaciones web y soluciones digitales.</span>
+                    </p>
                 </div>
 
-                <!-- Skill 5 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">Agile & Scrum</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">Consultancy in Agile methodologies, Scrum implementation, and software development lifecycle (SDLC) optimization.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">Agile & Scrum</span><span class="es">Agile y Scrum</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">Consultancy in Agile methodologies, Scrum implementation, and software development lifecycle (SDLC) optimization.</span>
+                        <span class="es">Consultoría en metodologías Agile, implementación de Scrum y optimización del ciclo de vida del desarrollo de software (SDLC).</span>
+                    </p>
                 </div>
 
-                <!-- Skill 6 -->
                 <div class="skill-card border border-gray-200 p-8 transition-all duration-300">
-                    <h3 class="font-semibold mb-3">IT Project Coordination</h3>
-                    <p class="text-sm text-gray-600 leading-relaxed">IT project coordination and management of software development teams and outsourced development services.</p>
+                    <h3 class="font-semibold mb-3">
+                        <span class="en">IT Project Coordination</span><span class="es">Coordinación de Proyectos TI</span>
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        <span class="en">IT project coordination and management of software development teams and outsourced development services.</span>
+                        <span class="es">Coordinación de proyectos TI y gestión de equipos de desarrollo de software y servicios externalizados.</span>
+                    </p>
                 </div>
 
             </div>
         </section>
 
-        <!-- Divider -->
+        <hr class="border-gray-200 my-12">
+
+        <!-- Services & Pricing Section -->
+        <section id="services" class="py-16">
+            <h2 class="text-3xl font-medium tracking-tight mb-12">
+                <span class="en">Services & Pricing</span><span class="es">Servicios y Tarifas</span>
+            </h2>
+            <div class="border border-gray-200 rounded overflow-hidden">
+                <!-- Header -->
+                <div class="grid grid-cols-4 bg-gray-50 p-4 border-b border-gray-200 font-semibold text-sm">
+                    <div class="col-span-3">
+                        <span class="en">Service</span><span class="es">Servicio</span>
+                    </div>
+                    <div class="col-span-1 text-right">
+                        <span class="en">Rate (excl. VAT)</span><span class="es">Tarifa (IVA excl.)</span>
+                    </div>
+                </div>
+
+                <!-- Service 1 -->
+                <details class="group border-b border-gray-200 last:border-b-0 cursor-pointer">
+                    <summary class="grid grid-cols-4 p-4 hover:bg-gray-50 transition-colors items-center list-none">
+                        <div class="col-span-3 font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-2 transform group-open:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <span class="en">IT Project and Program Management</span><span class="es">Gestión de proyectos y programas TI</span>
+                        </div>
+                        <div class="col-span-1 text-right text-gray-600">40 €/<span class="en">hour</span><span class="es">hora</span></div>
+                    </summary>
+                    <div class="p-4 pt-0 pl-10 text-sm text-gray-600 bg-gray-50 leading-relaxed">
+                        <span class="en">Comprehensive software project management: planning, team coordination (in-house or external), resource allocation, risk management, delivery tracking, and process optimization. Ideal for clients with ongoing projects who need to ensure on-time and on-budget delivery.</span>
+                        <span class="es">Dirección integral de proyectos de software: planificación, coordinación de equipos (internos o externos), asignación de recursos, gestión de riesgos, seguimiento de entregas y optimización de procesos. Ideal para clientes con proyectos en marcha que necesitan garantizar la entrega en tiempo y presupuesto.</span>
+                    </div>
+                </details>
+
+                <!-- Service 2 -->
+                <details class="group border-b border-gray-200 last:border-b-0 cursor-pointer">
+                    <summary class="grid grid-cols-4 p-4 hover:bg-gray-50 transition-colors items-center list-none">
+                        <div class="col-span-3 font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-2 transform group-open:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <span class="en">Product Strategy and Vision</span><span class="es">Estrategia y visión de producto</span>
+                        </div>
+                        <div class="col-span-1 text-right text-gray-600">45 €/<span class="en">hour</span><span class="es">hora</span></div>
+                    </summary>
+                    <div class="p-4 pt-0 pl-10 text-sm text-gray-600 bg-gray-50 leading-relaxed">
+                        <span class="en">The foundational work that turns an idea into an actionable plan: defining product vision and strategy, gathering requirements, creating roadmaps, MVP planning, feature prioritization, and lifecycle management. The perfect starting point for entrepreneurs and independent developers.</span>
+                        <span class="es">El trabajo fundamental que convierte una idea en un plan accionable: definición de visión y estrategia, levantamiento de requisitos, creación de roadmaps, planificación de MVP, priorización de funcionalidades y gestión del ciclo de vida. El punto de partida perfecto para emprendedores y desarrolladores independientes.</span>
+                    </div>
+                </details>
+
+                <!-- Service 3 -->
+                <details class="group border-b border-gray-200 last:border-b-0 cursor-pointer">
+                    <summary class="grid grid-cols-4 p-4 hover:bg-gray-50 transition-colors items-center list-none">
+                        <div class="col-span-3 font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-2 transform group-open:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <span class="en">IT Consultancy and Business Analysis</span><span class="es">Consultoría TI y análisis de negocio</span>
+                        </div>
+                        <div class="col-span-1 text-right text-gray-600">40 €/<span class="en">hour</span><span class="es">hora</span></div>
+                    </summary>
+                    <div class="p-4 pt-0 pl-10 text-sm text-gray-600 bg-gray-50 leading-relaxed">
+                        <span class="en">In-depth analysis of business processes, requirements gathering and documentation, preparation of technical specifications, and strategic recommendations on digital solutions. Empowers clients to make informed decisions and minimize risks before investing in development.</span>
+                        <span class="es">Análisis exhaustivo de procesos de negocio, recopilación y documentación de requisitos, preparación de especificaciones técnicas y recomendaciones estratégicas sobre soluciones digitales. Permite tomar decisiones informadas y minimizar riesgos antes de invertir en desarrollo.</span>
+                    </div>
+                </details>
+
+                <!-- Service 4 -->
+                <details class="group border-b border-gray-200 last:border-b-0 cursor-pointer">
+                    <summary class="grid grid-cols-4 p-4 hover:bg-gray-50 transition-colors items-center list-none">
+                        <div class="col-span-3 font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-2 transform group-open:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <span class="en">Website, Web App, and Digital Solution Design & Development</span><span class="es">Diseño y desarrollo de sitios web, aplicaciones web y soluciones digitales</span>
+                        </div>
+                        <div class="col-span-1 text-right text-gray-600">38 €/<span class="en">hour</span><span class="es">hora</span></div>
+                    </summary>
+                    <div class="p-4 pt-0 pl-10 text-sm text-gray-600 bg-gray-50 leading-relaxed">
+                        <span class="en">Design, development, and implementation of websites, custom web applications, system integrations, and business process automation (including AI agents). Tailored for freelancers and SMBs looking for a professional digital presence and tools that save time.</span>
+                        <span class="es">Diseño, desarrollo e implementación de sitios web, aplicaciones a medida, integraciones de sistemas y automatización de procesos (incluyendo agentes de IA). Orientado a autónomos y pequeñas empresas que buscan una presencia digital profesional y herramientas para optimizar su tiempo.</span>
+                    </div>
+                </details>
+            </div>
+        </section>
+
         <hr class="border-gray-200 my-12">
 
         <!-- Side Projects Section -->
         <section id="projects" class="py-16">
-            <h2 class="text-3xl font-medium tracking-tight mb-12">Side Projects</h2>
+            <h2 class="text-3xl font-medium tracking-tight mb-12">
+                <span class="en">Side Projects</span><span class="es">Proyectos Personales</span>
+            </h2>
             
             <div class="border border-gray-200 p-8 md:p-12 hover:border-black transition-colors duration-300 flex flex-col md:flex-row md:items-center justify-between gap-8 group">
                 <div class="max-w-2xl">
                     <h3 class="text-2xl font-semibold mb-2 flex items-center">
                         RetroView
-                        <span class="ml-3 text-xs font-medium px-2 py-1 bg-gray-100 text-gray-600 uppercase tracking-wider">Live</span>
+                        <span class="ml-3 text-xs font-medium px-2 py-1 bg-gray-100 text-gray-600 uppercase tracking-wider">
+                            <span class="en">Live</span><span class="es">Activo</span>
+                        </span>
                     </h3>
                     <p class="text-gray-600 leading-relaxed mb-6">
-                        [Placeholder: Enter a brief 2-3 sentence description of RetroView here. E.g., A web application designed to facilitate team retrospectives and improve continuous feedback loops in agile environments, built with modern web technologies.]
+                        <span class="en">A web application designed to facilitate team retrospectives and improve continuous feedback loops in agile environments.</span>
+                        <span class="es">Una aplicación web diseñada para facilitar retrospectivas de equipo y mejorar los ciclos de retroalimentación continua en entornos ágiles.</span>
                     </p>
                     <a href="https://retroview.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium border-b border-black pb-1 hover:text-gray-500 hover:border-gray-500 transition-colors">
-                        Visit retroview.net
+                        <span class="en">Visit retroview.net</span><span class="es">Visitar retroview.net</span>
                         <svg class="ml-1.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </a>
                 </div>
@@ -134,26 +283,239 @@
     <!-- Footer Section -->
     <footer id="contact" class="w-full max-w-6xl mx-auto px-6 py-12 border-t border-gray-200 mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
         
-        <div class="text-sm text-gray-500">
-            &copy; <script>document.write(new Date().getFullYear())</script> Artur Matasyan. All rights reserved.
+        <div class="text-sm text-gray-500 flex flex-col gap-2">
+            <div>&copy; <script>document.write(new Date().getFullYear())</script> Artur Matasyan. <span class="en">All rights reserved.</span><span class="es">Todos los derechos reservados.</span></div>
+            <div class="flex gap-4">
+                <button onclick="openModal('privacyModal')" class="hover:text-black transition-colors underline decoration-gray-300 underline-offset-4">
+                    <span class="en">Privacy Policy</span><span class="es">Política de Privacidad</span>
+                </button>
+                <button onclick="openModal('legalModal')" class="hover:text-black transition-colors underline decoration-gray-300 underline-offset-4">
+                    <span class="en">Legal Notice</span><span class="es">Aviso Legal</span>
+                </button>
+            </div>
         </div>
 
         <!-- Social & Contact Links -->
         <div class="flex items-center space-x-6">
-            <!-- Email -->
             <a href="mailto:matasyan@gmail.com" class="text-gray-400 hover:text-black transition-colors" aria-label="Email">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             </a>
-            <!-- LinkedIn -->
             <a href="https://linkedin.com/in/matasyan/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-black transition-colors" aria-label="LinkedIn">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-            <!-- Instagram -->
-            <a href="https://instagram.com/artur_matasyan/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-black transition-colors" aria-label="Instagram">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <a href="https://instagram.com/a.matasyan/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-black transition-colors" aria-label="Instagram">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
             </a>
         </div>
     </footer>
 
+<!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="bg-white max-w-3xl w-full mx-4 p-8 max-h-[80vh] overflow-y-auto relative border border-gray-200">
+            <button onclick="closeModal('privacyModal')" class="absolute top-6 right-6 text-gray-500 hover:text-black">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-6">
+                <span class="en">Privacy Policy</span><span class="es">Política de Privacidad</span>
+            </h2>
+            <div class="text-sm text-gray-600 space-y-4">
+                
+                <!-- English Privacy Policy -->
+                <div class="en space-y-4">
+                    <p><em>Last update: 19/07/2023</em></p>
+                    
+                    <h3 class="font-bold text-gray-900 mt-4">1. Data Controller</h3>
+                    <p>In accordance with Regulation (EU) 2016/679 (General Data Protection Regulation — GDPR) and Organic Law 3/2018 on Data Protection and Digital Rights Guarantee, it is hereby informed that this website is managed by:</p>
+                    <ul class="list-none space-y-1">
+                        <li><strong>Full name:</strong> Artur Matasyan</li>
+                        <li><strong>NIE:</strong> Y3660874R</li>
+                        <li><strong>Business address:</strong> Tarragona, Spain</li>
+                        <li><strong>Email:</strong> matasyan@gmail.com</li>
+                        <li><strong>Phone:</strong> +34 685 285 894</li>
+                        <li><strong>Website:</strong> matasyan.com</li>
+                    </ul>
+
+                    <h3 class="font-bold text-gray-900 mt-4">2. Personal Data Collected</h3>
+                    <p>This website does not collect or process any personal data from users. There are no contact forms, subscriptions, comments, or any other mechanisms for gathering personal information.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">3. Use of Cookies</h3>
+                    <p>This website only uses technical cookies necessary for its proper operation. These cookies may include: session identifier, display preferences, and basic navigation functions.</p>
+                    <p>These cookies:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Do not collect personal information</li>
+                        <li>Are not used for advertising or analytics</li>
+                        <li>Are not shared with third parties</li>
+                    </ul>
+                    <p>Users can configure their browsers to block or delete these cookies, although this may affect the website’s functionality.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">4. Disclosure of Data to Third Parties</h3>
+                    <p>Since no personal data is collected, no information is disclosed to third parties.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">5. Users’ Rights</h3>
+                    <p>As no personal data is processed, the rights of access, rectification, deletion, restriction, or portability do not apply.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">6. Security Measures</h3>
+                    <p>This website is hosted on a platform that ensures basic technical measures to provide a safe and stable experience. No identifiable user information is stored.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">7. Changes to This Policy</h3>
+                    <p>We reserve the right to update this policy in the event of legal or technical changes. It is recommended to review this section periodically.</p>
+                </div>
+
+                <!-- Spanish Privacy Policy -->
+                <div class="es space-y-4">
+                    <p><em>Última actualización: 19/07/2023</em></p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">1. Responsable del tratamiento</h3>
+                    <p>De conformidad con el Reglamento (UE) 2016/679 (Reglamento General de Protección de Datos — RGPD) y la Ley Orgánica 3/2018 de Protección de Datos y Garantía de los Derechos Digitales, se informa que esta página web es gestionada por:</p>
+                    <ul class="list-none space-y-1">
+                        <li><strong>Nombre completo:</strong> Artur Matasyan</li>
+                        <li><strong>NIE/NIF:</strong> Y3660874R</li>
+                        <li><strong>Dirección comercial:</strong> Tarragona, España</li>
+                        <li><strong>Sitio web:</strong> matasyan.com</li>
+                    </ul>
+
+                    <h3 class="font-bold text-gray-900 mt-4">2. Datos personales recogidos</h3>
+                    <p>Este sitio web no recoge ni trata datos personales de los usuarios. No hay formularios de contacto, comentarios, suscripciones ni ningún otro mecanismo de recogida de información personal.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">3. Uso de cookies</h3>
+                    <p>Este sitio web utiliza únicamente cookies técnicas esenciales para su funcionamiento. Estas cookies pueden incluir: identificador de sesión, preferencias de visualización y funciones básicas de navegación.</p>
+                    <p>Estas cookies:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>No recogen información personal</li>
+                        <li>No se utilizan con fines publicitarios ni analíticos</li>
+                        <li>No se comparten con terceros</li>
+                    </ul>
+                    <p>El usuario puede configurar su navegador para bloquear o eliminar estas cookies, aunque ello puede afectar al funcionamiento del sitio web.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">4. Cesión de datos a terceros</h3>
+                    <p>Dado que no se recogen datos personales, no se realiza ninguna cesión de datos a terceros.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">5. Derechos de los usuarios</h3>
+                    <p>Al no tratarse datos personales, los derechos de acceso, rectificación, supresión, limitación o portabilidad no son aplicables.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">6. Medidas de seguridad</h3>
+                    <p>Este sitio está alojado en una plataforma que aplica medidas técnicas básicas de seguridad para garantizar una experiencia estable y protegida. No se almacena información identificativa del usuario.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">7. Cambios en esta política</h3>
+                    <p>Nos reservamos el derecho de actualizar esta política en caso de cambios normativos o técnicos. Se recomienda revisar esta sección de forma periódica.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<!-- Legal Notice Modal -->
+    <div id="legalModal" class="modal">
+        <div class="bg-white max-w-3xl w-full mx-4 p-8 max-h-[80vh] overflow-y-auto relative border border-gray-200">
+            <button onclick="closeModal('legalModal')" class="absolute top-6 right-6 text-gray-500 hover:text-black">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-6">
+                <span class="en">Legal Notice</span><span class="es">Aviso Legal</span>
+            </h2>
+            <div class="text-sm text-gray-600 space-y-4">
+                
+                <!-- English Legal Notice -->
+                <div class="en space-y-4">
+                    <p><em>Last update: 19/07/2023</em></p>
+                    <p>In compliance with Law 34/2002 of July 11, on Services of the Information Society and Electronic Commerce (LSSI-CE), and other applicable regulations, the following information is provided:</p>
+                    
+                    <h3 class="font-bold text-gray-900 mt-4">1. Identification Data</h3>
+                    <ul class="list-none space-y-1">
+                        <li><strong>Website owner:</strong> Artur Matasyan</li>
+                        <li><strong>NIE:</strong> Y3660874R</li>
+                        <li><strong>Business address:</strong> Tarragona, Spain</li>
+                        <li><strong>Email:</strong> matasyan@gmail.com</li>
+                        <li><strong>Phone:</strong> +34 685 285 894</li>
+                        <li><strong>Website:</strong> matasyan.com</li>
+                    </ul>
+
+                    <h3 class="font-bold text-gray-900 mt-4">2. Terms of Use</h3>
+                    <p>Accessing and browsing this website implies full and unconditional acceptance of this legal notice. The user undertakes to use the website, its contents and services in accordance with the law, good faith, public order, and this legal notice.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">3. Intellectual and Industrial Property</h3>
+                    <p>All website content (design, texts, images, logos, structure, source code, etc.) is the exclusive property of Artur Matasyan, unless otherwise indicated, and is protected by intellectual and industrial property laws. Reproduction, distribution, or modification without prior and express authorization is prohibited.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">4. Limitation of Liability</h3>
+                    <p>The website is provided “as is”, without any kind of warranty. The owner is not responsible for errors, service interruptions, temporary unavailability, or the use of published information.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">5. Links to External Sites</h3>
+                    <p>This website may contain links to external pages. The owner is not responsible for the content or privacy policies of such sites, which are accessed under the user’s sole responsibility.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">6. Applicable Law and Jurisdiction</h3>
+                    <p>The applicable law shall be Spanish law. For the resolution of any dispute related to this website, the parties submit to the Courts and Tribunals of [City, e.g., Barcelona], unless otherwise required by law.</p>
+                </div>
+
+                <!-- Spanish Legal Notice -->
+                <div class="es space-y-4">
+                    <p><em>Última actualización: 19/07/2023</em></p>
+                    <p>En cumplimiento de lo dispuesto en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), y demás normativa aplicable, se informa lo siguiente:</p>
+                    
+                    <h3 class="font-bold text-gray-900 mt-4">1. Datos identificativos</h3>
+                    <ul class="list-none space-y-1">
+                        <li><strong>Titular del sitio web:</strong> Artur Matasyan</li>
+                        <li><strong>NIE/NIF:</strong> Y3660874R</li>
+                        <li><strong>Dirección comercial:</strong> Tarragona, España</li>
+                        <li><strong>Correo electrónico:</strong> matasyan@gmail.com</li>
+                        <li><strong>Teléfono:</strong> +34 685 285 894</li>
+                        <li><strong>Sitio web:</strong> matasyan.com</li>
+                    </ul>
+
+                    <h3 class="font-bold text-gray-900 mt-4">2. Condiciones de uso</h3>
+                    <p>El acceso y la navegación por este sitio web implica la aceptación plena y sin reservas del presente aviso legal. El usuario se compromete a utilizar el sitio web, sus contenidos y servicios de forma lícita, respetuosa, de buena fe y conforme al orden público.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">3. Propiedad intelectual e industrial</h3>
+                    <p>Todos los contenidos de este sitio web (textos, imágenes, logotipos, diseño, estructura, código fuente, etc.) son propiedad exclusiva de Artur Matasyan, salvo que se indique lo contrario, y están protegidos por la normativa sobre propiedad intelectual e industrial. Se prohíbe expresamente la reproducción, distribución, modificación o uso no autorizado de dichos contenidos sin permiso previo y por escrito.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">4. Limitación de responsabilidad</h3>
+                    <p>El sitio se proporciona “tal cual”, sin garantías de ningún tipo. El titular no se responsabiliza por errores, interrupciones, falta de disponibilidad temporal, ni por el uso de la información publicada.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">5. Enlaces a sitios externos</h3>
+                    <p>Este sitio web puede contener enlaces a páginas externas. El titular no se responsabiliza del contenido ni de las políticas de privacidad de dichos sitios, cuyo acceso se realiza bajo responsabilidad exclusiva del usuario.</p>
+
+                    <h3 class="font-bold text-gray-900 mt-4">6. Legislación aplicable y jurisdicción</h3>
+                    <p>La legislación aplicable es la española. Para cualquier conflicto relacionado con este sitio web, las partes se someten a los Juzgados y Tribunales de [Ciudad, e.g., Barcelona], salvo disposición legal en contrario.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Toggle Logic
+        if (localStorage.getItem('language') === 'es') {
+            document.body.classList.add('lang-es');
+        }
+
+        function toggleLanguage() {
+            const body = document.body;
+            body.classList.toggle('lang-es');
+            
+            if (body.classList.contains('lang-es')) {
+                localStorage.setItem('language', 'es');
+            } else {
+                localStorage.setItem('language', 'en');
+            }
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
 </body>
 </html>
