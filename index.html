@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLMQ8RDG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project & Product Manager | Portfolio</title>
@@ -285,12 +294,15 @@
         
         <div class="text-sm text-gray-500 flex flex-col gap-2">
             <div>&copy; <script>document.write(new Date().getFullYear())</script> Artur Matasyan. <span class="en">All rights reserved.</span><span class="es">Todos los derechos reservados.</span></div>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap gap-4">
                 <button onclick="openModal('privacyModal')" class="hover:text-black transition-colors underline decoration-gray-300 underline-offset-4">
                     <span class="en">Privacy Policy</span><span class="es">Política de Privacidad</span>
                 </button>
                 <button onclick="openModal('legalModal')" class="hover:text-black transition-colors underline decoration-gray-300 underline-offset-4">
                     <span class="en">Legal Notice</span><span class="es">Aviso Legal</span>
+                </button>
+                <button onclick="resetCookieConsent()" class="hover:text-black transition-colors underline decoration-gray-300 underline-offset-4">
+                    <span class="en">Cookie Settings</span><span class="es">Configuración de Cookies</span>
                 </button>
             </div>
         </div>
@@ -322,7 +334,7 @@
                 
                 <!-- English Privacy Policy -->
                 <div class="en space-y-4">
-                    <p><em>Last update: 19/07/2023</em></p>
+                    <p><em>Last update: 06/12/2026</em></p>
                     
                     <h3 class="font-bold text-gray-900 mt-4">1. Data Controller</h3>
                     <p>In accordance with Regulation (EU) 2016/679 (General Data Protection Regulation — GDPR) and Organic Law 3/2018 on Data Protection and Digital Rights Guarantee, it is hereby informed that this website is managed by:</p>
@@ -335,27 +347,26 @@
                         <li><strong>Website:</strong> matasyan.com</li>
                     </ul>
 
-                    <h3 class="font-bold text-gray-900 mt-4">2. Personal Data Collected</h3>
-                    <p>This website does not collect or process any personal data from users. There are no contact forms, subscriptions, comments, or any other mechanisms for gathering personal information.</p>
+                    <h3 class="font-bold text-gray-900 mt-4">2. Personal Data Collected & Legal Basis</h3>
+                    <p>This website does not include contact forms, user accounts, or subscriptions. However, if you voluntarily accept analytics cookies via our cookie banner, this website uses <strong>Google Analytics 4</strong> to collect anonymized usage statistics (such as pages visited, approximate location, device type, and session duration).</p>
+                    <p>The legal basis for processing analytics data is your explicit consent (Article 6(1)(a) GDPR), which you may withdraw at any time.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">3. Use of Cookies</h3>
-                    <p>This website only uses technical cookies necessary for its proper operation. These cookies may include: session identifier, display preferences, and basic navigation functions.</p>
-                    <p>These cookies:</p>
+                    <p>This website uses two types of cookies:</p>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li>Do not collect personal information</li>
-                        <li>Are not used for advertising or analytics</li>
-                        <li>Are not shared with third parties</li>
+                        <li><strong>Essential technical cookies / local storage:</strong> Necessary for basic functionality, such as remembering your language preference (EN/ES) and your cookie consent choice.</li>
+                        <li><strong>Analytics cookies (optional):</strong> Provided by Google Analytics (e.g., <code>_ga</code>, <code>_ga_*</code>) to measure traffic and improve the website. These are only activated if you click "Accept" on the cookie banner.</li>
                     </ul>
-                    <p>Users can configure their browsers to block or delete these cookies, although this may affect the website’s functionality.</p>
+                    <p>Users can configure their browsers to block or delete cookies at any time, or change their consent preference via the Cookie Settings option.</p>
 
-                    <h3 class="font-bold text-gray-900 mt-4">4. Disclosure of Data to Third Parties</h3>
-                    <p>Since no personal data is collected, no information is disclosed to third parties.</p>
+                    <h3 class="font-bold text-gray-900 mt-4">4. Disclosure of Data to Third Parties & International Transfers</h3>
+                    <p>If you accept analytics cookies, usage data is processed by Google Ireland Limited (and Google LLC in the United States, certified under the EU–U.S. Data Privacy Framework). No data is sold or shared with any other third parties.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">5. Users’ Rights</h3>
-                    <p>As no personal data is processed, the rights of access, rectification, deletion, restriction, or portability do not apply.</p>
+                    <p>Under the GDPR, you have the right to access, rectify, or erase your personal data, restrict or object to its processing, request data portability, and withdraw your consent at any time. To exercise these rights, contact the Data Controller using the email listed in Section 1. You also have the right to lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="underline">AEPD</a>).</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">6. Security Measures</h3>
-                    <p>This website is hosted on a platform that ensures basic technical measures to provide a safe and stable experience. No identifiable user information is stored.</p>
+                    <p>This website is hosted on a platform that ensures basic technical measures to provide a safe and stable experience. No directly identifiable user information is stored by the site owner.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">7. Changes to This Policy</h3>
                     <p>We reserve the right to update this policy in the event of legal or technical changes. It is recommended to review this section periodically.</p>
@@ -363,7 +374,7 @@
 
                 <!-- Spanish Privacy Policy -->
                 <div class="es space-y-4">
-                    <p><em>Última actualización: 19/07/2023</em></p>
+                    <p><em>Última actualización: 06/12/2026</em></p>
 
                     <h3 class="font-bold text-gray-900 mt-4">1. Responsable del tratamiento</h3>
                     <p>De conformidad con el Reglamento (UE) 2016/679 (Reglamento General de Protección de Datos — RGPD) y la Ley Orgánica 3/2018 de Protección de Datos y Garantía de los Derechos Digitales, se informa que esta página web es gestionada por:</p>
@@ -371,30 +382,30 @@
                         <li><strong>Nombre completo:</strong> Artur Matasyan</li>
                         <li><strong>NIE/NIF:</strong> Y3660874R</li>
                         <li><strong>Dirección comercial:</strong> Tarragona, España</li>
+                        <li><strong>Correo electrónico:</strong> matasyan@gmail.com</li>
                         <li><strong>Sitio web:</strong> matasyan.com</li>
                     </ul>
 
-                    <h3 class="font-bold text-gray-900 mt-4">2. Datos personales recogidos</h3>
-                    <p>Este sitio web no recoge ni trata datos personales de los usuarios. No hay formularios de contacto, comentarios, suscripciones ni ningún otro mecanismo de recogida de información personal.</p>
+                    <h3 class="font-bold text-gray-900 mt-4">2. Datos personales recogidos y base jurídica</h3>
+                    <p>Este sitio web no dispone de formularios de contacto, cuentas de usuario ni suscripciones. No obstante, si aceptas voluntariamente las cookies analíticas en el banner de cookies, este sitio utiliza <strong>Google Analytics 4</strong> para recopilar estadísticas de uso anonimizadas (como páginas visitadas, ubicación aproximada, tipo de dispositivo y duración de la sesión).</p>
+                    <p>La base jurídica para el tratamiento de estos datos es tu consentimiento expreso (artículo 6.1.a del RGPD), que puedes retirar en cualquier momento.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">3. Uso de cookies</h3>
-                    <p>Este sitio web utiliza únicamente cookies técnicas esenciales para su funcionamiento. Estas cookies pueden incluir: identificador de sesión, preferencias de visualización y funciones básicas de navegación.</p>
-                    <p>Estas cookies:</p>
+                    <p>Este sitio web utiliza dos tipos de cookies:</p>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li>No recogen información personal</li>
-                        <li>No se utilizan con fines publicitarios ni analíticos</li>
-                        <li>No se comparten con terceros</li>
+                        <li><strong>Cookies técnicas esenciales / almacenamiento local:</strong> Necesarias para el funcionamiento básico, como recordar tu preferencia de idioma (EN/ES) y tu elección sobre las cookies.</li>
+                        <li><strong>Cookies analíticas (opcionales):</strong> Proporcionadas por Google Analytics (p. ej., <code>_ga</code>, <code>_ga_*</code>) para medir el tráfico y mejorar el sitio web. Solo se activan si haces clic en «Aceptar» en el banner de cookies.</li>
                     </ul>
-                    <p>El usuario puede configurar su navegador para bloquear o eliminar estas cookies, aunque ello puede afectar al funcionamiento del sitio web.</p>
+                    <p>El usuario puede configurar su navegador para bloquear o eliminar estas cookies en cualquier momento, o modificar su preferencia mediante la opción de configuración de cookies.</p>
 
-                    <h3 class="font-bold text-gray-900 mt-4">4. Cesión de datos a terceros</h3>
-                    <p>Dado que no se recogen datos personales, no se realiza ninguna cesión de datos a terceros.</p>
+                    <h3 class="font-bold text-gray-900 mt-4">4. Cesión de datos a terceros y transferencias internacionales</h3>
+                    <p>Si aceptas las cookies analíticas, los datos de uso son tratados por Google Ireland Limited (y Google LLC en Estados Unidos, adherida al Marco de Privacidad de Datos UE-EE. UU.). No se venden ni ceden datos a ningún otro tercero.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">5. Derechos de los usuarios</h3>
-                    <p>Al no tratarse datos personales, los derechos de acceso, rectificación, supresión, limitación o portabilidad no son aplicables.</p>
+                    <p>De conformidad con el RGPD, tienes derecho a acceder, rectificar o suprimir tus datos personales, limitar u oponerte a su tratamiento, solicitar la portabilidad y retirar tu consentimiento en cualquier momento. Para ejercer estos derechos, puedes escribir al correo electrónico indicado en el apartado 1. Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="underline">AEPD</a>).</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">6. Medidas de seguridad</h3>
-                    <p>Este sitio está alojado en una plataforma que aplica medidas técnicas básicas de seguridad para garantizar una experiencia estable y protegida. No se almacena información identificativa del usuario.</p>
+                    <p>Este sitio está alojado en una plataforma que aplica medidas técnicas básicas de seguridad para garantizar una experiencia estable y protegida. El titular no almacena información directamente identificativa del usuario.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">7. Cambios en esta política</h3>
                     <p>Nos reservamos el derecho de actualizar esta política en caso de cambios normativos o técnicos. Se recomienda revisar esta sección de forma periódica.</p>
@@ -404,7 +415,7 @@
         </div>
     </div>
 
-<!-- Legal Notice Modal -->
+    <!-- Legal Notice Modal -->
     <div id="legalModal" class="modal">
         <div class="bg-white max-w-3xl w-full mx-4 p-8 max-h-[80vh] overflow-y-auto relative border border-gray-200">
             <button onclick="closeModal('legalModal')" class="absolute top-6 right-6 text-gray-500 hover:text-black">
@@ -443,7 +454,7 @@
                     <p>This website may contain links to external pages. The owner is not responsible for the content or privacy policies of such sites, which are accessed under the user’s sole responsibility.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">6. Applicable Law and Jurisdiction</h3>
-                    <p>The applicable law shall be Spanish law. For the resolution of any dispute related to this website, the parties submit to the Courts and Tribunals of [City, e.g., Barcelona], unless otherwise required by law.</p>
+                    <p>The applicable law shall be Spanish law. For the resolution of any dispute related to this website, the parties submit to the Courts and Tribunals of Tarragona, unless otherwise required by law.</p>
                 </div>
 
                 <!-- Spanish Legal Notice -->
@@ -474,9 +485,33 @@
                     <p>Este sitio web puede contener enlaces a páginas externas. El titular no se responsabiliza del contenido ni de las políticas de privacidad de dichos sitios, cuyo acceso se realiza bajo responsabilidad exclusiva del usuario.</p>
 
                     <h3 class="font-bold text-gray-900 mt-4">6. Legislación aplicable y jurisdicción</h3>
-                    <p>La legislación aplicable es la española. Para cualquier conflicto relacionado con este sitio web, las partes se someten a los Juzgados y Tribunales de [Ciudad, e.g., Barcelona], salvo disposición legal en contrario.</p>
+                    <p>La legislación aplicable es la española. Para cualquier conflicto relacionado con este sitio web, las partes se someten a los Juzgados y Tribunales de Tarragona, salvo disposición legal en contrario.</p>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 p-4 md:p-6 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <p class="text-sm text-gray-600 leading-relaxed max-w-3xl">
+                <span class="en">
+                    This website uses essential cookies and, with your consent, Google Analytics cookies to understand how visitors use the site. You can accept or decline analytics cookies at any time. See our 
+                    <button onclick="openModal('privacyModal')" class="underline text-black hover:text-gray-600">Privacy Policy</button>.
+                </span>
+                <span class="es">
+                    Este sitio web utiliza cookies esenciales y, con tu consentimiento, cookies de Google Analytics para analizar el uso del sitio. Puedes aceptar o rechazar las cookies analíticas en cualquier momento. Consulta nuestra 
+                    <button onclick="openModal('privacyModal')" class="underline text-black hover:text-gray-600">Política de Privacidad</button>.
+                </span>
+            </p>
+            <div class="flex items-center gap-3 shrink-0">
+                <button onclick="setCookieConsent('declined')" class="px-4 py-2 text-xs font-medium border border-gray-300 text-gray-700 hover:border-black hover:text-black transition-colors">
+                    <span class="en">Decline</span><span class="es">Rechazar</span>
+                </button>
+                <button onclick="setCookieConsent('accepted')" class="px-4 py-2 text-xs font-medium bg-black text-white border border-black hover:bg-gray-800 transition-colors">
+                    <span class="en">Accept</span><span class="es">Aceptar</span>
+                </button>
             </div>
         </div>
     </div>
@@ -516,6 +551,49 @@
                 document.body.style.overflow = 'auto';
             }
         }
+
+        // Google Analytics 4 + Cookie Consent Logic
+        const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // <-- Replace with your GA4 ID
+
+        function loadGoogleAnalytics() {
+            if (window.gaLoaded) return;
+            window.gaLoaded = true;
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+            document.head.appendChild(script);
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+        }
+
+        function setCookieConsent(choice) {
+            localStorage.setItem('cookie_consent', choice);
+            document.getElementById('cookieBanner').classList.add('hidden');
+            if (choice === 'accepted') {
+                loadGoogleAnalytics();
+            }
+        }
+
+        function resetCookieConsent() {
+            localStorage.removeItem('cookie_consent');
+            document.getElementById('cookieBanner').classList.remove('hidden');
+        }
+
+        // Initialize consent state on page load
+        (function initCookieConsent() {
+            const consent = localStorage.getItem('cookie_consent');
+            if (consent === 'accepted') {
+                loadGoogleAnalytics();
+            } else if (!consent) {
+                document.getElementById('cookieBanner').classList.remove('hidden');
+            }
+        })();
     </script>
+
 </body>
 </html>
